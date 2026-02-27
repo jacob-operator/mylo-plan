@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYLO — Plan de Creadores</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; }
+  .page { max-width: 800px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 56px; }
+  .logo {
+    display: inline-block;
+    background: #ffd634;
+    color: #000;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+  .header .sub { color: #666; font-size: 14px; }
+
+  /* Big Numbers */
+  .big-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .big-num {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+  }
+  .big-num .value {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .big-num .label {
+    font-size: 13px;
+    color: #888;
+    font-weight: 500;
+  }
+  .big-num.gold .value { color: #ffd634; }
+  .big-num.green .value { color: #78e5d0; }
+
+  /* Funnel */
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffd634;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .funnel {
+    margin-bottom: 48px;
+  }
+  .funnel-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .funnel-bar {
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-weight: 700;
+    font-size: 15px;
+    position: relative;
+  }
+  .funnel-bar .right-num {
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .funnel-bar.s {
+    width: 100%;
+    background: linear-gradient(90deg, rgba(255,214,52,0.2), rgba(255,214,52,0.05));
+    border: 1px solid rgba(255,214,52,0.3);
+    color: #ffd634;
+  }
+  .funnel-bar.a {
+    width: 85%;
+    background: linear-gradient(90deg, rgba(120,229,208,0.2), rgba(120,229,208,0.05));
+    border: 1px solid rgba(120,229,208,0.3);
+    color: #78e5d0;
+  }
+  .funnel-samples {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  /* Arrow divider */
+  .arrow-down {
+    text-align: center;
+    margin: 32px 0;
+    color: #333;
+    font-size: 28px;
+  }
+
+  /* Phases - simplified */
+  .phases { margin-bottom: 48px; }
+  .phase-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .phase-card {
+    flex: 1;
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .phase-card.p1::before { background: #ffd634; }
+  .phase-card.p2::before { background: #6ba3ff; }
+  .phase-card.p3::before { background: #78e5d0; }
+
+  .phase-card .step {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase-card.p1 .step { color: #ffd634; }
+  .phase-card.p2 .step { color: #6ba3ff; }
+  .phase-card.p3 .step { color: #78e5d0; }
+
+  .phase-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .phase-card p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+  }
+
+  /* Retainer box */
+  .retainer {
+    margin-bottom: 48px;
+  }
+  .retainer-box {
+    background: linear-gradient(135deg, #1a1708, #111);
+    border: 1px solid #3d3400;
+    border-radius: 16px;
+    padding: 36px 32px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .retainer-left {
+    text-align: center;
+    min-width: 160px;
+  }
+  .retainer-left .price {
+    font-size: 52px;
+    font-weight: 900;
+    color: #ffd634;
+    line-height: 1;
+  }
+  .retainer-left .per {
+    font-size: 14px;
+    color: #888;
+    margin-top: 4px;
+  }
+  .retainer-right {
+    flex: 1;
+  }
+  .retainer-right .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .retainer-right .item:last-child { border-bottom: none; }
+  .retainer-right .check {
+    color: #ffd634;
+    font-weight: 900;
+    font-size: 16px;
+  }
+  .retainer-right .item-text {
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  /* Cost summary */
+  .cost { margin-bottom: 48px; }
+  .cost-box {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 14px;
+    color: #aaa;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-row .val { color: #fff; font-weight: 600; }
+  .cost-row.total {
+    padding-top: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .cost-row.total .val { color: #ffd634; font-size: 22px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid #1a1a1a;
+    color: #333;
+    font-size: 12px;
+  }
+  .footer .vm { color: #ffd634; font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .big-numbers { grid-template-columns: 1fr; }
+    .phase-row { flex-direction: column; }
+    .retainer-box { flex-direction: column; gap: 24px; }
+    .funnel-bar { font-size: 13px; height: 46px; }
+    .big-num .value { font-size: 44px; }
+    .funnel-bar .right-num { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">MYLO</div>
+    <h1>Plan de Creadores TikTok Shop</h1>
+    <div class="sub">Estrategia de lanzamiento</div>
+  </div>
+
+  <!-- Big Numbers -->
+  <div class="big-numbers">
+    <div class="big-num gold">
+      <div class="value">29</div>
+      <div class="label">Creadores en comunidad</div>
+    </div>
+    <div class="big-num green">
+      <div class="value">17</div>
+      <div class="label">Reciben muestras</div>
+    </div>
+  </div>
+
+  <!-- Funnel: who gets samples -->
+  <div class="funnel">
+    <div class="section-title">Qui&eacute;n recibe muestras</div>
+
+    <div class="funnel-row">
+      <div class="funnel-bar s">
+        <span>S &mdash; &Eacute;lite &nbsp;&middot;&nbsp; Top facturadores</span>
+        <span class="right-num">6</span>
+      </div>
+      <div class="funnel-samples">2 muestras</div>
+    </div>
+
+    <div class="funnel-row">
+      <div class="funnel-bar a">
+        <span>A &mdash; Avanzado &nbsp;&middot;&nbsp; Creadores fuertes</span>
+        <span class="right-num">11</span>
+      </div>
+      <div class="funnel-samples">2 muestras</div>
+    </div>
+  </div>
+
+  <!-- Phases -->
+  <div class="phases">
+    <div class="section-title">El plan en 3 pasos</div>
+    <div class="phase-row">
+      <div class="phase-card p1">
+        <div class="step">Semana 1&ndash;2</div>
+        <h3>Env&iacute;o</h3>
+        <p>Enviamos 2 muestras a los 17 creadores TOP. Publican usando los guiones semanales de la comunidad. Comisi&oacute;n org&aacute;nica + opci&oacute;n Meta Ads desde el d&iacute;a 1.</p>
+      </div>
+      <div class="phase-card p2">
+        <div class="step">Semana 3&ndash;4</div>
+        <h3>Evaluaci&oacute;n</h3>
+        <p>Medimos qui&eacute;n vende de verdad. No views, no likes &mdash; conversi&oacute;n real. Identificamos a los creadores que generan ventas.</p>
+      </div>
+      <div class="phase-card p3">
+        <div class="step">Semana 5+</div>
+        <h3>Retainer</h3>
+        <p>Ofrecemos retainer autom&aacute;tico a los que demuestren ventas. Los dem&aacute;s siguen en comisi&oacute;n org&aacute;nica.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retainer -->
+  <div class="retainer">
+    <div class="section-title">Retainer para creadores que vendan</div>
+    <div class="retainer-box">
+      <div class="retainer-left">
+        <div class="price">200&euro;</div>
+        <div class="per">al mes</div>
+      </div>
+      <div class="retainer-right">
+        <div class="item">
+          <span class="check">&check;</span>
+          <span class="item-text">15 v&iacute;deos al mes</span>
+        </div>
+        <div class="item">
+          <span class="check">&check;</span>
+          <span class="item-text">Derechos de uso para Meta Ads incluidos</span>
+        </div>
+        <div class="item">
+          <span class="check">&check;</span>
+          <span class="item-text">Comisi&oacute;n TikTok Shop (se mantiene)</span>
+        </div>
+        <div class="item">
+          <span class="check">&check;</span>
+          <span class="item-text">Comisi&oacute;n por ventas de Meta Ads (v&iacute;a Shopify)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cost -->
+  <div class="cost">
+    <div class="section-title">Resumen de muestras</div>
+    <div class="cost-box">
+      <div class="cost-row">
+        <span>S &mdash; &Eacute;lite (6 creadores &times; 2)</span>
+        <span class="val">12 uds</span>
+      </div>
+      <div class="cost-row">
+        <span>A &mdash; Avanzado (11 creadores &times; 2)</span>
+        <span class="val">22 uds</span>
+      </div>
+      <div class="cost-row total">
+        <span>Total muestras</span>
+        <span class="val">34 uds</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Preparado por <span class="vm">Viral Makers</span></p>
+  </div>
+
+</div>
+</body>
+</html>
